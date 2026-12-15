@@ -1195,9 +1195,13 @@ def main() -> None:
     # Port precedence: TINI_DASHBOARD_PORT, then the conventional PORT (used by
     # deploy platforms and IDE preview panes), then 9000. If it's taken, walk on.
     base = int(os.getenv("TINI_DASHBOARD_PORT") or os.getenv("PORT") or PORT)
+    # Stays 127.0.0.1 by default (your keys never leave the machine). Only the
+    # Docker image sets this to 0.0.0.0, so a port map can reach it from outside
+    # the container — the host-side mapping still restricts access to localhost.
+    host = os.getenv("TINI_DASHBOARD_HOST", "127.0.0.1")
     for port in range(base, base + 10):  # walk past a busy port instead of crashing
         try:
-            server = ThreadingHTTPServer(("127.0.0.1", port), Handler)
+            server = ThreadingHTTPServer((host, port), Handler)
         except OSError:
             print(f"port {port} busy, trying {port + 1}…")
             continue
