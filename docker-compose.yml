@@ -1,0 +1,11 @@
+services:
+  tini:
+    build: .
+    env_file: .env
+    ports:
+      # Host side stays loopback-only — same "just you" guarantee as running
+      # natively, even though the container must bind 0.0.0.0 internally.
+      - "127.0.0.1:9000:9000"
+    volumes:
+      # Your memory, calendar, traces and spend ledger persist across rebuilds.
+      - ./.tini:/app/.tini

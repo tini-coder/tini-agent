@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.pyc
+.git/
+.tini/
+.tini-*/
+.tini.bak-*/
+traces/
+*.ics
+state.db
+dist/
+.pytest_cache/
+.ruff_cache/
+.deepeval/
+.env
